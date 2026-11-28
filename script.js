@@ -8,6 +8,17 @@
   var phone = form.elements.phone;
   var format = form.elements.format;
 
+  // Все ссылки на #signup ведут к форме: если заявка уже отправлена,
+  // снова показываем форму вместо сообщения «Спасибо»
+  document.querySelectorAll('a[href="#signup"]').forEach(function (link) {
+    link.addEventListener('click', function () {
+      if (form.hidden) {
+        success.hidden = true;
+        form.hidden = false;
+      }
+    });
+  });
+
   // Кнопки с data-format предвыбирают формат в форме
   document.querySelectorAll('[data-format]').forEach(function (link) {
     link.addEventListener('click', function () {
@@ -168,7 +179,17 @@
       if (firstInvalid) firstInvalid.focus();
       return;
     }
-    // Отправка в Telegram-бот / CRM будет подключена позже
+    // Открываем черновик письма с данными заявки; сами ничего не отправляем
+    var body = [
+      'Имя: ' + form.elements.name.value.trim(),
+      'Телефон: ' + phone.value,
+      'Формат: ' + format.value,
+      'Желаемая дата: ' + (form.elements.date.value.trim() || '—')
+    ].join('\n');
+    window.location.href = 'mailto:zapis@glina-i-svet.example' +
+      '?subject=' + encodeURIComponent('Заявка на мастер-класс') +
+      '&body=' + encodeURIComponent(body);
+
     form.hidden = true;
     success.hidden = false;
     success.focus();
