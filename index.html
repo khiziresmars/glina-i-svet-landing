@@ -217,8 +217,55 @@
         <li>Электронный — придёт на почту за 5 минут, или красивый бумажный в конверте</li>
         <li>Подходит на день рождения, 8 Марта, Новый год, годовщину и просто так</li>
       </ul>
-      <div class="actions">
-        <a class="btn btn--outline" href="#signup" data-format="Сертификат">Подарить сертификат</a>
+
+      <form class="form" id="gift-form" novalidate>
+        <fieldset class="field nominals">
+          <legend><span>Номинал</span></legend>
+          <label class="nominal">
+            <input type="radio" name="nominal" value="2500" data-title="Лепка руками" checked>
+            <span class="nominal__body"><b>Лепка руками</b><span class="nominal__price">2 500 ₽</span></span>
+          </label>
+          <label class="nominal">
+            <input type="radio" name="nominal" value="3500" data-title="Гончарный круг">
+            <span class="nominal__body"><b>Гончарный круг</b><span class="nominal__price">3 500 ₽</span></span>
+          </label>
+          <label class="nominal">
+            <input type="radio" name="nominal" value="6500" data-title="Вдвоём">
+            <span class="nominal__body"><b>Вдвоём</b><span class="nominal__price">6 500 ₽</span></span>
+          </label>
+          <label class="nominal">
+            <input type="radio" name="nominal" value="custom" data-title="На сумму">
+            <span class="nominal__body"><b>Своя сумма</b><span class="nominal__price">от 1 000 ₽</span></span>
+          </label>
+        </fieldset>
+        <label class="field" id="gift-amount-field" hidden>
+          <span>Сумма, ₽</span>
+          <input type="text" name="amount" inputmode="numeric" autocomplete="off" placeholder="Например, 5000">
+          <small class="error" data-for="amount"></small>
+        </label>
+        <label class="field">
+          <span>Ваш e-mail — пришлём сертификат и чек</span>
+          <input type="email" name="email" autocomplete="email" required>
+          <small class="error" data-for="email"></small>
+        </label>
+        <label class="field">
+          <span>Кому дарите (необязательно)</span>
+          <input type="text" name="recipient" placeholder="Имя получателя — впишем в сертификат">
+        </label>
+        <label class="check">
+          <input type="checkbox" name="consent" required>
+          <span>Принимаю условия оферты и согласен(на) на обработку персональных данных</span>
+        </label>
+        <small class="error" data-for="consent"></small>
+
+        <button class="btn" type="submit">Оплатить картой <span data-gift-total>2 500 ₽</span></button>
+        <small class="error" data-for="payment" role="alert"></small>
+        <p class="note">Безопасная оплата через CloudPayments: Visa, Mastercard, МИР, СБП. Данные карты вводятся в защищённом окне банка — мы их не видим.</p>
+      </form>
+
+      <div class="success" id="gift-success" hidden tabindex="-1">
+        <h3>Оплачено, спасибо!</h3>
+        <p>Электронный сертификат придёт на <b data-gift-email></b> в течение рабочего дня, чек — сразу. Хотите бумажный в крафтовом конверте — напишите нам в Telegram.</p>
       </div>
     </div>
   </section>

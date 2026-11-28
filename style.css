@@ -1102,3 +1102,65 @@ img {
     transition: none !important;
   }
 }
+
+/* Сертификат: выбор номинала ------------------------------------------------ */
+.nominals {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.nominals legend {
+  padding: 0;
+  margin-bottom: 8px;
+}
+
+.nominal {
+  position: relative;
+  cursor: pointer;
+}
+
+.nominal input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+
+.nominal__body {
+  display: grid;
+  gap: 4px;
+  height: 100%;
+  padding: 16px;
+  border: 1px solid var(--ink);
+  background: var(--bg);
+  transition: border-color 0.3s var(--ease), color 0.3s var(--ease);
+}
+
+.nominal__body b { font-weight: 500; }
+
+.nominals .nominal__price { color: var(--muted); }
+
+.nominal:hover .nominal__body { border-color: var(--accent); }
+
+.nominal input:checked + .nominal__body {
+  border-color: var(--accent);
+  outline: 1px solid var(--accent);
+  outline-offset: -2px;
+}
+
+.nominals .nominal input:checked + .nominal__body .nominal__price { color: var(--accent); }
+
+.nominal input:focus-visible + .nominal__body {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: wait;
+}
+

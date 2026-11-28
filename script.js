@@ -195,6 +195,170 @@
     success.focus();
   });
 
+  // Оплата подарочного сертификата картой (виджет CloudPayments)
+  // ВНИМАНИЕ: перед запуском указать publicId из личного кабинета CloudPayments
+  // (Сайты → Настройки) и сверить номиналы в index.html с реальными ценами студии.
+  var PAYMENT = {
+    publicId: '', // TODO: например 'pk_0123456789abcdef'; пока пусто — оплата отключена
+    widgetSrc: 'https://widget.cloudpayments.ru/bundles/cloudpayments.js',
+    minAmount: 1000,
+    maxAmount: 50000
+  };
+
+  var giftForm = document.getElementById('gift-form');
+  if (giftForm) {
+    var giftSuccess = document.getElementById('gift-success');
+    var amountField = document.getElementById('gift-amount-field');
+    var amountInput = giftForm.elements.amount;
+    var giftTotal = giftForm.querySelector('[data-gift-total]');
+    var giftButton = giftForm.querySelector('button[type="submit"]');
+    var widgetPromise = null;
+
+    var setGiftError = function (name, message) {
+      var el = giftForm.querySelector('.error[data-for="' + name + '"]');
+      var field = giftForm.elements[name];
+      if (el) el.textContent = message;
+      if (field && field.setAttribute) {
+        if (message) field.setAttribute('aria-invalid', 'true');
+        else field.removeAttribute('aria-invalid');
+      }
+    };
+
+    var selectedNominal = function () {
+      return giftForm.querySelector('input[name="nominal"]:checked');
+    };
+
+    var currentAmount = function () {
+      var nominal = selectedNominal();
+      var value = nominal.value === 'custom' ? amountInput.value : nominal.value;
+      return Math.round(Number(value)) || 0;
+    };
+
+    var rub = function (n) {
+      return n.toLocaleString('ru-RU') + ' ₽';
+    };
+
+    var updateGift = function () {
+      var custom = selectedNominal().value === 'custom';
+      amountField.hidden = !custom;
+      if (!custom) setGiftError('amount', '');
+      var amount = currentAmount();
+      giftTotal.textContent = amount ? rub(amount) : '';
+    };
+
+    giftForm.querySelectorAll('input[name="nominal"]').forEach(function (radio) {
+      radio.addEventListener('change', function () {
+        updateGift();
+        if (radio.value === 'custom') amountInput.focus();
+      });
+    });
+    amountInput.addEventListener('input', function () {
+      amountInput.value = amountInput.value.replace(/\D/g, '').slice(0, 6);
+      setGiftError('amount', '');
+      updateGift();
+    });
+
+    var validateGift = function () {
+      var ok = true;
+      var amount = currentAmount();
+
+      if (selectedNominal().value === 'custom' &&
+          (amount < PAYMENT.minAmount || amount > PAYMENT.maxAmount)) {
+        setGiftError('amount', 'Укажите сумму от ' + rub(PAYMENT.minAmount) + ' до ' + rub(PAYMENT.maxAmount));
+        ok = false;
+      } else setGiftError('amount', '');
+
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(giftForm.elements.email.value.trim())) {
+        setGiftError('email', 'Укажите e-mail — на него придёт сертификат');
+        ok = false;
+      } else setGiftError('email', '');
+
+      if (!giftForm.elements.consent.checked) {
+        setGiftError('consent', 'Нужно согласие с офертой, чтобы перейти к оплате');
+        ok = false;
+      } else setGiftError('consent', '');
+
+      return ok;
+    };
+
+    // Скрипт виджета грузим только при первой оплате — не тормозит загрузку страницы
+    var loadWidget = function () {
+      if (window.cp) return Promise.resolve(window.cp);
+      if (widgetPromise) return widgetPromise;
+      widgetPromise = new Promise(function (resolve, reject) {
+        var script = document.createElement('script');
+        script.src = PAYMENT.widgetSrc;
+        script.async = true;
+        script.onload = function () { window.cp ? resolve(window.cp) : reject(); };
+        script.onerror = function () { widgetPromise = null; reject(); };
+        document.head.appendChild(script);
+      });
+      return widgetPromise;
+    };
+
+    giftForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      setGiftError('payment', '');
+      if (!validateGift()) {
+        var firstInvalid = giftForm.querySelector('[aria-invalid="true"]');
+        if (firstInvalid) firstInvalid.focus();
+        return;
+      }
+
+      if (!PAYMENT.publicId) {
+        setGiftError('payment', 'Онлайн-оплата скоро заработает. Пока напишите нам в Telegram — оформим сертификат вручную.');
+        return;
+      }
+
+      var amount = currentAmount();
+      var email = giftForm.elements.email.value.trim();
+      var recipient = giftForm.elements.recipient.value.trim();
+      var title = selectedNominal().getAttribute('data-title');
+      var invoiceId = 'GIFT-' + Date.now().toString(36).toUpperCase();
+
+      giftButton.disabled = true;
+      loadWidget().then(function (cp) {
+        var widget = new cp.CloudPayments({ language: 'ru-RU' });
+        widget.pay('charge', {
+          publicId: PAYMENT.publicId,
+          description: 'Подарочный сертификат «Глина и Свет»: ' + title + ', ' + rub(amount),
+          amount: amount,
+          currency: 'RUB',
+          invoiceId: invoiceId,
+          accountId: email,
+          email: email,
+          skin: 'classic',
+          data: {
+            product: 'gift-certificate',
+            nominal: title,
+            recipient: recipient
+          }
+        }, {
+          onSuccess: function () {
+            giftSuccess.querySelector('[data-gift-email]').textContent = email;
+            giftForm.hidden = true;
+            giftSuccess.hidden = false;
+            giftSuccess.focus();
+          },
+          onFail: function (reason) {
+            // Пользователь просто закрыл окно — это не ошибка
+            if (reason !== 'User has cancelled') {
+              setGiftError('payment', 'Платёж не прошёл. Попробуйте ещё раз или другой картой.');
+            }
+          },
+          onComplete: function () {
+            giftButton.disabled = false;
+          }
+        });
+      }).catch(function () {
+        giftButton.disabled = false;
+        setGiftError('payment', 'Не удалось открыть окно оплаты. Проверьте интернет и попробуйте ещё раз.');
+      });
+    });
+
+    updateGift();
+  }
+
   // Мягкое проявление блоков при прокрутке, один раз (без JS всё видно сразу)
   if ('IntersectionObserver' in window &&
       !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
