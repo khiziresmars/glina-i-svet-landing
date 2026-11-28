@@ -174,7 +174,7 @@
     success.focus();
   });
 
-  // Медленное проявление блоков при прокрутке (без JS всё видно сразу)
+  // Мягкое проявление блоков при прокрутке, один раз (без JS всё видно сразу)
   if ('IntersectionObserver' in window &&
       !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     var revealItems = document.querySelectorAll('.section:not(.hero) > .container > :not(.success)');
