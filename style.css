@@ -295,6 +295,77 @@ select:focus-visible {
 
 #prices .note { margin-top: 24px; }
 
+/* Quiz */
+.quiz {
+  margin-top: 32px;
+}
+
+.quiz__step:focus,
+.quiz__result:focus {
+  outline: none;
+}
+
+.quiz__progress {
+  font-size: 14px;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+
+.quiz__question,
+.quiz__title {
+  font-size: 22px;
+  margin-bottom: 20px;
+}
+
+.quiz__options {
+  display: grid;
+  gap: 12px;
+}
+
+.quiz__option {
+  font: inherit;
+  text-align: left;
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--bg);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.quiz__option:hover {
+  border-color: var(--accent);
+}
+
+.quiz__details {
+  margin: 0 0 16px;
+}
+
+.quiz__details dt {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.quiz__details dd {
+  margin: 0 0 8px;
+}
+
+.quiz .actions {
+  align-items: center;
+  margin-bottom: 0;
+}
+
+.quiz__restart {
+  font: inherit;
+  font-size: 15px;
+  background: none;
+  border: 0;
+  padding: 8px 4px;
+  color: var(--muted);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
 /* Lists */
 .list {
   padding-left: 20px;
