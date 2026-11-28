@@ -174,6 +174,24 @@
     success.focus();
   });
 
+  // Медленное проявление блоков при прокрутке (без JS всё видно сразу)
+  if ('IntersectionObserver' in window &&
+      !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    var revealItems = document.querySelectorAll('.section:not(.hero) > .container > :not(.success)');
+    var revealer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('is-visible');
+        revealer.unobserve(entry.target);
+      });
+    }, { rootMargin: '0px 0px -10% 0px' });
+    revealItems.forEach(function (el) {
+      el.classList.add('reveal');
+      revealer.observe(el);
+    });
+    document.documentElement.classList.add('reveal-ready');
+  }
+
   // Прячем мобильную кнопку, когда форма записи на экране
   if ('IntersectionObserver' in window && mobileCta) {
     new IntersectionObserver(function (entries) {
