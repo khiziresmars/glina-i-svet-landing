@@ -5,6 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Глина и Свет — гончарная студия: мастер-классы для новичков</title>
   <meta name="description" content="Мастер-классы по лепке и гончарному кругу для новичков. Группа до 8 человек, всё включено в цену. Подарочные сертификаты.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;700&display=swap">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -28,25 +31,35 @@
 
   <!-- Hero -->
   <section class="section hero">
-    <div class="container">
-      <p class="eyebrow">Гончарная студия в центре города</p>
-      <h1>Слепите свою первую чашку — даже если никогда не держали глину в руках</h1>
-      <p class="lead">Спокойный вечер в группе до 8 человек — мастер рядом на каждом шаге.</p>
-      <div class="actions">
-        <a class="btn" href="#signup">Записаться на мастер-класс</a>
-        <a class="btn btn--outline" href="#certificate">Подарить сертификат</a>
+    <div class="container hero__grid">
+      <div class="hero__content">
+        <p class="eyebrow">Гончарная студия в центре города</p>
+        <h1>Слепите свою первую чашку — <em>даже если никогда не держали глину в руках</em></h1>
+        <p class="lead">Спокойный вечер в группе до 8 человек — мастер рядом на каждом шаге.</p>
+        <div class="actions">
+          <a class="btn btn--large" href="#signup">Записаться на мастер-класс</a>
+          <a class="link-arrow" href="#certificate">Подарить сертификат</a>
+        </div>
+        <p class="note">Опыт не нужен · Цена от [X] ₽ — всё включено · Группа до 8 человек</p>
       </div>
-      <p class="note">Опыт не нужен · Цена от [X] ₽ — всё включено · Группа до 8 человек</p>
-      <ul class="facts">
-        <li>2–3 часа без телефона и спешки</li>
-        <li>Глина, глазурь, обжиг и фартук — включены</li>
-        <li>Готовую работу можно забрать или получить доставкой</li>
-      </ul>
+
+      <div class="hero__visual">
+        <!-- Сюда позже: фото крупным планом — руки на гончарном круге в тёплом свете -->
+        <div class="hero__frame" aria-hidden="true">
+          <span class="hero__light"></span>
+          <span class="hero__wheel"></span>
+        </div>
+        <ul class="facts">
+          <li>2–3 часа без телефона и спешки</li>
+          <li>Глина, глазурь, обжиг и фартук — включены</li>
+          <li>Готовую работу можно забрать или получить доставкой</li>
+        </ul>
+      </div>
     </div>
   </section>
 
   <!-- Проблема -->
-  <section class="section section--alt" id="problem">
+  <section class="section section--clay" id="problem">
     <div class="container">
       <h2>Хочется сделать что-то руками, но…</h2>
       <div class="grid grid--2">
@@ -72,7 +85,7 @@
   </section>
 
   <!-- Решение -->
-  <section class="section" id="how">
+  <section class="section section--sage" id="how">
     <div class="container">
       <h2>Просто приходите — остальное мы возьмём на себя</h2>
       <p class="lead">Мастер-класс построен так, чтобы у новичка получилось с первого раза. Без оценок, без спешки, без «ну как же так».</p>
@@ -152,7 +165,7 @@
   </section>
 
   <!-- Цены -->
-  <section class="section section--alt" id="prices">
+  <section class="section section--clay" id="prices">
     <div class="container">
       <h2>Честная цена — без доплат за материалы и обжиг</h2>
       <div class="grid grid--3">
@@ -213,7 +226,7 @@
   </section>
 
   <!-- Отзывы -->
-  <section class="section section--alt" id="reviews">
+  <section class="section section--clay" id="reviews">
     <div class="container">
       <h2>У них тоже получилось с первого раза</h2>
       <ul class="stats">
@@ -285,7 +298,7 @@
   </section>
 
   <!-- Финальный CTA + форма -->
-  <section class="section section--alt" id="signup">
+  <section class="section section--dark" id="signup">
     <div class="container narrow">
       <h2>Один вечер — и у вас дома появится чашка, сделанная своими руками</h2>
       <p class="lead">Выберите дату — мы пришлём подтверждение и всё, что нужно знать перед визитом. Мест в группе всего 8.</p>
