@@ -16,6 +16,78 @@
     });
   });
 
+  // Квиз «Какой мастер-класс вам подойдёт»
+  var quiz = document.querySelector('[data-quiz]');
+  if (quiz) {
+    // ВНИМАНИЕ: цены условные — заменить на реальные цены студии.
+    var quizFormats = {
+      lepka: {
+        title: 'Лепка руками',
+        why: 'Самый спокойный и медитативный вариант.',
+        duration: '2 часа',
+        items: '1–2 изделия (тарелка, пиала, подставка)',
+        price: '2 500 ₽', // TODO: заменить на реальную цену
+        format: 'Лепка'
+      },
+      krug: {
+        title: 'Гончарный круг',
+        why: 'Немного азарта и тот самый «эффект из фильмов». Самый популярный формат.',
+        duration: '3 часа',
+        items: '1–2 чашки или пиалы',
+        price: '3 500 ₽', // TODO: заменить на реальную цену
+        format: 'Гончарный круг'
+      }
+    };
+
+    var steps = quiz.querySelectorAll('[data-step]');
+    var result = quiz.querySelector('[data-quiz-result]');
+    var answers = [];
+
+    function showStep(index) {
+      steps.forEach(function (step, i) { step.hidden = i !== index; });
+      result.hidden = true;
+      steps[index].focus();
+    }
+
+    function showResult() {
+      // Первый вопрос весит больше; при равенстве решает он же
+      var score = 0;
+      answers.forEach(function (a, i) {
+        var weight = i === 0 ? 2 : 1;
+        if (a === 'krug') score += weight;
+        if (a === 'lepka') score -= weight;
+      });
+      var key = score > 0 ? 'krug' : score < 0 ? 'lepka' : answers[0];
+      var data = quizFormats[key];
+
+      result.querySelector('[data-result="title"]').textContent = data.title;
+      result.querySelector('[data-result="why"]').textContent = data.why;
+      result.querySelector('[data-result="duration"]').textContent = data.duration;
+      result.querySelector('[data-result="items"]').textContent = data.items;
+      result.querySelector('[data-result="price"]').textContent = data.price;
+      result.querySelector('[data-result="cta"]').setAttribute('data-format', data.format);
+
+      steps.forEach(function (step) { step.hidden = true; });
+      result.hidden = false;
+      result.focus();
+    }
+
+    steps.forEach(function (step, i) {
+      step.querySelectorAll('[data-answer]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          answers[i] = btn.getAttribute('data-answer');
+          if (i < steps.length - 1) showStep(i + 1);
+          else showResult();
+        });
+      });
+    });
+
+    quiz.querySelector('[data-quiz-restart]').addEventListener('click', function () {
+      answers = [];
+      showStep(0);
+    });
+  }
+
   // Маска телефона: +7 (XXX) XXX-XX-XX
   function formatPhone(value) {
     var digits = value.replace(/\D/g, '');

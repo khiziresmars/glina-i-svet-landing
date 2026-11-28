@@ -97,6 +97,60 @@
     </div>
   </section>
 
+  <!-- Квиз: подбор формата -->
+  <section class="section" id="quiz">
+    <div class="container narrow">
+      <h2>Не знаете, что выбрать?</h2>
+      <p class="lead">Ответьте на 3 вопроса — подскажем формат и сразу покажем цену.</p>
+
+      <div class="card quiz" data-quiz>
+        <div class="quiz__step" data-step="1" tabindex="-1">
+          <p class="quiz__progress">Вопрос 1 из 3</p>
+          <h3 class="quiz__question">Какой вечер хочется?</h3>
+          <div class="quiz__options">
+            <button class="quiz__option" type="button" data-answer="lepka">Тихий и медитативный</button>
+            <button class="quiz__option" type="button" data-answer="krug">С азартом, «как в кино»</button>
+          </div>
+        </div>
+
+        <div class="quiz__step" data-step="2" tabindex="-1" hidden>
+          <p class="quiz__progress">Вопрос 2 из 3</p>
+          <h3 class="quiz__question">Что хотите унести домой?</h3>
+          <div class="quiz__options">
+            <button class="quiz__option" type="button" data-answer="krug">Чашку</button>
+            <button class="quiz__option" type="button" data-answer="lepka">Тарелку или подставку</button>
+            <button class="quiz__option" type="button" data-answer="none">Пока не знаю</button>
+          </div>
+        </div>
+
+        <div class="quiz__step" data-step="3" tabindex="-1" hidden>
+          <p class="quiz__progress">Вопрос 3 из 3</p>
+          <h3 class="quiz__question">Сколько времени готовы провести в студии?</h3>
+          <div class="quiz__options">
+            <button class="quiz__option" type="button" data-answer="lepka">Около 2 часов</button>
+            <button class="quiz__option" type="button" data-answer="krug">Около 3 часов</button>
+          </div>
+        </div>
+
+        <div class="quiz__result" data-quiz-result tabindex="-1" hidden aria-live="polite">
+          <p class="quiz__progress">Вам подойдёт</p>
+          <h3 class="quiz__title" data-result="title"></h3>
+          <p data-result="why"></p>
+          <dl class="quiz__details">
+            <dt>Длительность</dt><dd data-result="duration"></dd>
+            <dt>Что получите</dt><dd data-result="items"></dd>
+          </dl>
+          <p class="price__value" data-result="price"></p>
+          <p class="price__incl">В цену входит: глина, инструменты, фартук, глазурь, обжиг, работа мастера, чай и угощения</p>
+          <div class="actions">
+            <a class="btn" href="#signup" data-format="" data-result="cta">Записаться</a>
+            <button class="quiz__restart" type="button" data-quiz-restart>Пройти заново</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- Цены -->
   <section class="section section--alt" id="prices">
     <div class="container">
